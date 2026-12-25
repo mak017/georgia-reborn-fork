@@ -2098,7 +2098,7 @@ function resizeArtwork(resetDiscArtPosition) {
 				UIHacks.FullScreen ? pref.albumArtScale === 'filled' ? 0.545 * ww : 0.5 * ww :
 				UIHacks.MainWindowState === WindowState.Maximized ? pref.albumArtScale === 'filled' ? 0.55 * ww : 0.5 * ww :
 				0.5 * ww :
-			0.375 * ww) / albumArt.Width, (wh - lowerSpace - geo.topMenuHeight) / albumArt.Height);
+			0.37 * ww) / albumArt.Width, (wh - lowerSpace - geo.topMenuHeight) / albumArt.Height);
 
 		if (displayLibrary) {
 			xCenter =
@@ -2111,7 +2111,7 @@ function resizeArtwork(resetDiscArtPosition) {
 			xCenter = 0.56 * ww; // TODO: check if this is still needed?
 		}
 		else {
-			xCenter = 0.393 * ww;
+			xCenter = 0.39 * ww;
 			artOffCenter = false;
 			if (albumScale === 0.75 * ww / albumArt.Width) {
 				xCenter += 0.1 * ww;

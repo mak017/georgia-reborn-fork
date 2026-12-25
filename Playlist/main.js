@@ -5051,9 +5051,13 @@ class Row extends ListItem {
 			const regex = new RegExp(pattern);
 			this.title_artist_text = $(`[$if($strcmp(${tf.artist},%artist%),$if(%album artist%,$if(%track artist%,%track artist%,),),${tf.artist})]`, this.metadb);
 			if (this.title_artist_text.length) {
+				const releaseType = $('%releasetype%', this.metadb);
+				const allowedRelTypes = ['Album', 'Album, Mixed', 'Single', 'EP', 'Mixtape'];
 				// if tf.artist evaluates to something different than %album artist% strip %artist% from the start of the string
 				// i.e. tf.artist = "Metallica feat. Iron Maiden" then we want this.title_artist_text = "feat. Iron Maiden"
-				this.title_artist_text = this.title_artist_text.replace(regex, '');
+				if (!releaseType || allowedRelTypes.includes(releaseType)) {
+					this.title_artist_text = this.title_artist_text.replace(regex, '');
+				}
 				this.title_artist_text = `  \u25AA  ${this.title_artist_text}`;
 			}
 		}
@@ -6097,6 +6101,10 @@ class QueueHandler {
 
 			const cur_queued_row = this.rows[queued_item.PlaylistItemIndex];
 			const has_row = this.queued_rows.find(queued_row => queued_row.idx === cur_queued_row.idx);
+
+			if (!cur_queued_row) {
+				return;
+			}
 
 			if (!has_row) {
 				cur_queued_row.queue_indexes = [i + 1];
